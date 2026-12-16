@@ -1,0 +1,25 @@
+/* Compact count/status badges. Generic — used for quick-glance stats
+   (e.g. "4 Values") and for literal tag values (interests/values/skills)
+   alike, so a section can preview itself without being expanded. */
+
+.pill-group {
+    @apply flex flex-wrap items-center gap-2;
+}
+
+/* nowrap: a segment inside a pill must never break mid-word (e.g. CJK). */
+.pill {
+    @apply inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium whitespace-nowrap;
+}
+
+.pill.filled {
+    @apply border-transparent bg-[var(--color-primary-container)] text-[var(--color-on-primary-container)];
+}
+
+.pill.warning {
+    @apply border-transparent bg-[var(--color-warning-container)] text-[var(--color-warning)];
+}
+
+/* Dashed, muted — a count of zero / "not added yet", not an error. */
+.pill.empty {
+    @apply border-dashed border-[var(--color-outline)] bg-transparent text-[var(--color-on-surface-muted)];
+}

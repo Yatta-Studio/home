@@ -1,0 +1,81 @@
+/* Display (hero/marketing) — responsive ramp so a headline scales down on
+   narrow viewports instead of overflowing its column. */
+.text-display-lg {
+    @apply text-4xl sm:text-5xl lg:text-6xl leading-none font-bold tracking-tight;
+}
+.text-display-md {
+    @apply text-4xl sm:text-5xl lg:text-6xl leading-tight font-bold tracking-tight;
+}
+
+/* Headings (structured layout) */
+.text-heading-xl {
+    @apply text-4xl leading-snug font-semibold tracking-tight;
+}
+.text-heading-lg {
+    @apply text-3xl leading-snug font-semibold tracking-tight;
+}
+.text-heading-md {
+    @apply text-2xl leading-relaxed font-medium tracking-normal;
+}
+.text-heading-sm {
+    @apply text-xl leading-relaxed font-medium tracking-normal;
+}
+
+/* Body (reading content) */
+.text-body-lg {
+    @apply text-lg leading-relaxed font-normal tracking-normal;
+}
+.text-body-md {
+    @apply text-base leading-relaxed font-normal tracking-normal;
+}
+.text-body-sm {
+    @apply text-sm leading-normal font-normal tracking-normal;
+}
+
+/* UI elements */
+.text-ui-label {
+    @apply text-sm font-medium tracking-wider;
+}
+.text-ui-button {
+    @apply text-sm font-semibold tracking-normal;
+}
+.text-ui-strong {
+    @apply text-sm leading-normal font-semibold tracking-normal text-[var(--color-on-surface)];
+}
+.text-ui-meta {
+    @apply text-xs leading-normal font-normal tracking-normal text-[var(--color-on-surface-muted)];
+}
+
+/* brand / caption / muted / warning */
+.text-caption {
+    @apply text-xs leading-none font-normal tracking-normal;
+}
+
+.text-brand {
+    @apply text-lg text-[var(--color-primary)];
+}
+
+.text-muted {
+    @apply text-[var(--color-on-surface-muted)];
+}
+
+/* Brand-blue inline accent for a word inside any heading (colour only, so it
+   composes with a text-display or text-heading size). */
+.text-primary {
+    @apply text-[var(--color-primary)];
+}
+
+/* Accent-tier text colour (colour only) for small markers such as a card
+   eyebrow. Uses --color-accent-strong, which is a step brighter than
+   --color-primary in dark so a small uppercase label keeps its contrast. */
+.text-accent {
+    @apply text-[var(--color-accent-strong)];
+}
+
+.text-warning {
+    @apply text-[var(--color-warning)];
+}
+
+.text-error {
+    @apply text-[var(--color-error)];
+}

@@ -1,0 +1,27 @@
+/*
+ * A single step: dot + label (+ optional trailing connector). Sized to its
+ * content (`flex-none`, no width stretch) so consecutive steps sit adjacent
+ * and stay visually connected by `.step-line` instead of being pushed apart
+ * to the far edges of a full-width row.
+ */
+.step-item {
+    @apply flex flex-none items-center gap-2;
+}
+
+.step-dot {
+    @apply flex h-8 w-8 items-center justify-center rounded-full border text-xs font-semibold;
+    background: var(--color-surface-card);
+    border-color: var(--color-outline);
+    color: var(--color-on-surface-muted);
+}
+
+.step-dot.active {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--color-on-primary);
+}
+
+.step-line {
+    @apply h-px w-10;
+    background: var(--color-header-border);
+}

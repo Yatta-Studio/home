@@ -1,0 +1,58 @@
+input[type]:where(:not([type="checkbox"], [type="radio"])) {
+    @apply rounded border border-[var(--color-outline-variant)] bg-[var(--color-surface-card)] p-2 placeholder-[var(--color-disabled-on-surface)] outline-none;
+}
+
+input[aria-invalid="true"] {
+    @apply border-[var(--color-error)];
+}
+
+.form-section {
+    @apply flex flex-col gap-3 rounded-lg p-4;
+    background: var(--color-surface-card);
+    border: 1px solid var(--color-section-border);
+    box-shadow: 0 1px 2px var(--color-section-shadow);
+}
+
+.form-section-header {
+    @apply flex items-center gap-2.5 pb-3;
+    border-bottom: 1px solid var(--color-section-border);
+}
+
+.form-section-icon {
+    @apply flex h-7 w-7 flex-none items-center justify-center rounded-md;
+    background: var(--color-accent-subtle);
+    color: var(--color-accent-strong);
+}
+
+.form-section-title {
+    @apply text-sm font-semibold tracking-wide uppercase;
+    color: var(--color-on-surface);
+}
+
+.form-section-hint {
+    @apply ml-auto text-xs;
+    color: var(--color-on-surface-muted);
+}
+
+.form-required {
+    color: var(--color-error);
+    @apply ml-0.5;
+}
+
+/* ---------- Fields inside a section ---------- */
+.form-textarea {
+    @apply w-full resize-y rounded-md px-3 py-2 text-sm;
+    color: var(--color-on-surface);
+    background: var(--color-surface-body);
+    border: 1.5px solid var(--color-outline);
+    outline: none;
+}
+
+.form-textarea:focus {
+    border-color: var(--color-focus-ring);
+}
+
+.form-counter {
+    @apply text-right text-xs;
+    color: var(--color-on-surface-muted);
+}

@@ -1,0 +1,16 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+*.env
+.venv/
+venv/
+dist/
+build/
+
+node_modules/
+.vscode/
+/tmp
+ai-codebase-snapshot.txt

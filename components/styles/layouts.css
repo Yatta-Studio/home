@@ -1,0 +1,84 @@
+/* ==========================================================================
+   PAGE LAYOUTS
+   ========================================================================== */
+.layout-holy-grail {
+    @apply grid min-h-full grid-rows-[auto_1fr_auto];
+}
+.layout-sidebar-split {
+    @apply grid min-h-full grid-cols-1 md:grid-cols-[16rem_1fr];
+}
+.layout-auto-grid {
+    @apply grid grid-cols-[repeat(auto-fit,minmax(200px,2fr))];
+}
+
+/* ==========================================================================
+   UTILITIES
+   ========================================================================== */
+.layout-fill {
+    @apply flex h-full w-full flex-col;
+}
+
+.layout-center {
+    @apply flex h-full w-full items-center justify-center;
+}
+
+.layout-column {
+    @apply flex flex-col gap-3;
+}
+
+.layout-row {
+    @apply flex w-full items-center gap-2;
+}
+
+.layout-row-stretch {
+    @apply flex w-full items-center justify-between;
+}
+
+.layout-responsive-row {
+    @apply flex flex-col items-stretch gap-4 lg:flex-row lg:items-center lg:justify-between lg:gap-6;
+}
+
+.layout-responsive-stat {
+    @apply relative gap-2 sm:flex sm:items-center;
+
+    > div:first-child {
+        @apply absolute right-2 sm:relative sm:right-auto sm:flex;
+    }
+}
+
+.layout-header-text {
+    @apply flex flex-col gap-0.5;
+}
+
+.layout-sym-split {
+    @apply grid grid-cols-1 items-start gap-6 sm:grid-cols-2;
+}
+
+/* Three equal columns from sm up (e.g. the three-step explainer cards). */
+.layout-sym-triple {
+    @apply grid grid-cols-1 items-start gap-6 sm:grid-cols-3;
+}
+
+.layout-asym-split {
+    @apply grid grid-cols-1 items-start gap-6 lg:grid-cols-[1.6fr_1fr];
+}
+
+.layout-form {
+    @apply flex flex-col gap-6;
+}
+
+.layout-fieldset-v {
+    @apply flex flex-col gap-1;
+}
+
+.layout-narrow {
+    @apply w-full sm:w-2/3;
+}
+
+/* Horizontal tab strip (e.g. the inline bio editor's section tabs).
+   Arrangement only: the strip scrolls instead of wrapping, so every tab stays
+   reachable on a narrow viewport. The baseline rule under the strip comes from
+   .divider-bottom, not from here. */
+.tab-list {
+    @apply flex w-full items-stretch gap-1 overflow-x-auto;
+}

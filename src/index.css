@@ -1,0 +1,47 @@
+/* Import the shared CSS file (which contains the @tailwind directives and global styles) */
+@import '../components/index.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+ FONTS
+========================================================================== */
+.inter {
+    font-family: "Inter", sans-serif;
+    font-optical-sizing: auto;
+}
+
+.monomaniac {
+    font-family: "Monomaniac One", sans-serif;
+}
+
+.lexend {
+    font-family: "Lexend", sans-serif;
+    font-optical-sizing: auto;
+}
+
+.space-mono-italic {
+    font-family: "Space Mono", monospace;
+}
+
+@layer base {
+    html,
+    body {
+        @apply min-h-full w-full lexend bg-[var(--color-surface)] text-base text-[var(--color-on-surface)];
+
+        #root {
+            @apply min-h-full w-full flex flex-col;
+        }
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        color: var(--color-on-surface);
+    }
+}
