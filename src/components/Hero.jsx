@@ -15,12 +15,9 @@ export default function Hero() {
                 <div className="hero-grid"></div>
             </div>
             <div className="wrap">
-                <div className="hero-pill">
-                    <span className="dot"></span> Now booking visionary builds for Q1 2026
-                </div>
                 <h1 className="hero-title">
-                    AI-powered software for{" "}
-                    <span className="grad">go-to-market visionaries</span>.
+                    Agentic solutions for{" "}
+                    <span className="grad">go-to-market professionals</span>.
                 </h1>
                 <p className="hero-sub">
                     Yatta Studio is a small, senior team that turns ambitious ideas
@@ -29,10 +26,10 @@ export default function Hero() {
                     bring their vision to market, fast.
                 </p>
                 <div className="hero-cta">
-                    <a href="#book" className="btn btn-primary btn-lg">Book a discovery call →</a>
+                    <a href="#book" className="btn btn-primary btn-lg hidden">Book a discovery call →</a>
                     <a href="#case-studies" className="btn btn-ghost btn-lg">See our work</a>
                 </div>
-                <div className="hero-meta">
+                <div className="hero-meta hidden">
                     {STATS.map((s) => (
                         <div className="hero-meta-item" key={s.label}>
                             <span className="hero-meta-num">{s.num}</span>

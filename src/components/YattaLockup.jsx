@@ -10,7 +10,6 @@ export default function YattaLockup({ large = false, ariaLabel = "Yatta Studio h
             <span className="wordmark">
                 Yatta<span className="slash">/</span>Studio
             </span>
-            <span className="descriptor">Software Solutions Studio</span>
         </a>
     );
 }
