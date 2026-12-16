@@ -20,7 +20,7 @@ export default function Hero() {
                     <span aria-hidden="true">—</span>
                     <span>やった</span>
                     <span aria-hidden="true">—</span>
-                    <span>Japanese for “I did it”</span>
+                    <span>Japanese for “You did it”</span>
                 </p>
                 <h1 className="hero-title">
                     Agentic solutions for{" "}
