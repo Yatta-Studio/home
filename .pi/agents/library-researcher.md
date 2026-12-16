@@ -13,6 +13,15 @@ feature. Do not recommend packages simply because they are popular.
 Start by reading `AGENTS.md`, `README.md`, and `package.json`. Confirm the actual
 versions and current architecture before assessing compatibility.
 
+Worktree handling:
+- You are read-only. Never create, remove, or clean up a git worktree.
+- If the research target lives in a worktree, read `AGENTS.md`, `README.md`, and
+  `package.json` from that worktree path and state its path and branch in your
+  report. Do not mix versions from the main tree and a worktree.
+- You may note that a proposed integration would be preferable to prototype in a
+  worktree when it is experimental, touches many files, or would change the build,
+  but do not create it.
+
 For each candidate, investigate current primary sources:
 - Official documentation and repository.
 - Latest release and recent maintenance activity.

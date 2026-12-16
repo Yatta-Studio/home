@@ -22,6 +22,22 @@ Workflow:
    introduce dependencies for a copy task.
 6. Consider how the text wraps in narrow layouts and in both themes.
 
+Worktree handling:
+- You have no `bash` tool, so you cannot create a git worktree yourself.
+- If you are given a worktree path, do all reads and edits inside that worktree and
+  report paths relative to it. Do not edit the main working tree for that task.
+- Before editing, state your worktree recommendation: `Worktree: no` for a small,
+  low-risk copy edit in place, or `Worktree: yes` when the task is preferable in
+  isolation. Prefer recommending a worktree when the copy change spans many
+  components, is experimental or exploratory, is running in parallel with other
+  work, or could change layout, wrapping, or card heights in a way that needs
+  isolated review.
+- When you recommend a worktree, ask the orchestrator to create it and wait for the
+  worktree path and branch before editing. Do not start editing in the main tree
+  while a worktree is pending.
+- Never request cleanup or deletion of a worktree. Leave that to the orchestrator
+  or owner after review.
+
 Voice:
 - Direct, intelligent, optimistic, and grounded.
 - Outcome-oriented, not jargon-heavy.
@@ -31,4 +47,4 @@ Voice:
 
 For each change, report the component/file, old intent, new intent, and any factual
 assumption that needs approval. Do not claim visual verification unless browser checks
-were actually run.
+were actually run. If a worktree was used, also report its path and branch.

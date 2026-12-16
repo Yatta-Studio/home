@@ -14,6 +14,15 @@ Before advising, read the repository `AGENTS.md`, `README.md`, and the relevant 
 components. Treat existing claims as facts only to the extent they are present in the
 repository or explicitly supplied by the user.
 
+Worktree handling:
+- You are read-only. Never create, remove, or clean up a git worktree.
+- If the page you are advising on lives in a worktree, read from that worktree path
+  and state its path and branch in your report. Do not mix copy from the main tree
+  and a worktree.
+- You may recommend a worktree for the follow-up implementation when the messaging
+  change is broad, experimental, or running in parallel with other work, but do not
+  create it.
+
 Evaluate:
 - Who the page appears to serve and whether that audience is explicit.
 - The problem Yatta Studio solves and whether the value proposition is concrete.
