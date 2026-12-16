@@ -7,7 +7,6 @@ Thumbs.db
 *.env
 .venv/
 venv/
-dist/
 build/
 
 node_modules/
