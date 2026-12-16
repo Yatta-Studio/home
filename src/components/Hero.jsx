@@ -15,6 +15,13 @@ export default function Hero() {
                 <div className="hero-grid"></div>
             </div>
             <div className="wrap">
+                <p className="hero-pill">
+                    <span>Yatta</span>
+                    <span aria-hidden="true">—</span>
+                    <span>やった</span>
+                    <span aria-hidden="true">—</span>
+                    <span>Japanese for “I did it”</span>
+                </p>
                 <h1 className="hero-title">
                     Agentic solutions for{" "}
                     <span className="grad">go-to-market professionals</span>.
