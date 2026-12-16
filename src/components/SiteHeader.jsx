@@ -1,10 +1,9 @@
-// Site header: logo lockup + in-page nav + theme toggle + primary CTA.
-// Uses shared semantics: .layout-row-stretch, .bar-wrap, .logo /
-// .logo-wordmark (brand.css), .btn-primary (buttons.css), ThemeToggle.
-// Nav links use plain utilities for their colour + hover (the component
-// colour classes are unlayered and would otherwise win over a hover utility).
+// Sticky site header: wordmark lockup, in-page nav, ghost + primary CTAs,
+// theme toggle, and a mobile menu. Matches the reference .nav / .nav-inner /
+// .mobile-menu markup. Adds a scroll shadow (.scrolled) and mobile-menu toggle.
+import { useEffect, useState } from "react";
+import YattaLockup from "./YattaLockup";
 import ThemeToggle from "./ThemeToggle";
-import LogoMark from "./LogoMark";
 
 const NAV = [
     { href: "#audience", label: "Who we serve" },
@@ -13,30 +12,50 @@ const NAV = [
     { href: "#process", label: "How we work" },
 ];
 
-function SiteHeader() {
+export default function SiteHeader() {
+    const [scrolled, setScrolled] = useState(false);
+    const [menuOpen, setMenuOpen] = useState(false);
+
+    useEffect(() => {
+        const onScroll = () => setScrolled(window.scrollY > 8);
+        onScroll();
+        window.addEventListener("scroll", onScroll, { passive: true });
+        return () => window.removeEventListener("scroll", onScroll);
+    }, []);
+
+    const closeMenu = () => setMenuOpen(false);
+
     return (
-        <header className="layout-row-stretch bar-wrap sticky top-0 z-40 bg-[var(--color-surface)] divider-bottom">
-            <a href="#top" className="logo" aria-label="Yatta Studio home">
-                <LogoMark />
-                <span className="logo-wordmark">Yatta Studio</span>
-            </a>
-            <div className="layout-row justify-end">
-                <nav className="hidden md:flex items-center gap-6 mr-2" aria-label="Primary">
+        <header className={"nav" + (scrolled ? " scrolled" : "")} id="nav">
+            <div className="wrap nav-inner">
+                <YattaLockup />
+                <nav className="nav-links" aria-label="Primary">
                     {NAV.map((n) => (
-                        <a
-                            key={n.href}
-                            href={n.href}
-                            className="text-sm text-[var(--color-on-surface-muted)] hover:text-[var(--color-on-surface)] transition-colors"
-                        >
-                            {n.label}
-                        </a>
+                        <a key={n.href} href={n.href}>{n.label}</a>
                     ))}
                 </nav>
-                <ThemeToggle />
-                <a href="#book" className="btn-primary">Book a call</a>
+                <div className="nav-cta">
+                    <a href="#contact" className="btn btn-ghost">Email us</a>
+                    <a href="#book" className="btn btn-primary">Book a call →</a>
+                    <ThemeToggle />
+                    <button
+                        type="button"
+                        className="nav-toggle"
+                        aria-label="Toggle menu"
+                        aria-expanded={menuOpen ? "true" : "false"}
+                        onClick={() => setMenuOpen((o) => !o)}
+                    >
+                        <span></span>
+                    </button>
+                </div>
+            </div>
+            <div className={"mobile-menu" + (menuOpen ? " open" : "")}>
+                {NAV.map((n) => (
+                    <a key={n.href} href={n.href} onClick={closeMenu}>{n.label}</a>
+                ))}
+                <a href="#contact" onClick={closeMenu}>Email us</a>
+                <a href="#book" onClick={closeMenu}>Book a call →</a>
             </div>
         </header>
     );
 }
-
-export default SiteHeader;

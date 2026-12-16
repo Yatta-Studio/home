@@ -1,32 +1,59 @@
-import React, { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 
-const ThemeContext = createContext();
+const ThemeContext = createContext(null);
+const STORAGE_KEY = "yatta-theme";
+
+// The no-flash script in index.html sets data-theme on <html> before React
+// mounts, so prefer that attribute as the source of truth to avoid any flicker.
+function getInitialTheme() {
+    if (typeof document !== "undefined") {
+        const attr = document.documentElement.getAttribute("data-theme");
+        if (attr === "light" || attr === "dark") return attr;
+    }
+    try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved === "light" || saved === "dark") return saved;
+    } catch (e) { /* ignore */ }
+    if (typeof window !== "undefined" && window.matchMedia("(prefers-color-scheme: light)").matches) {
+        return "light";
+    }
+    return "dark";
+}
 
 export function ThemeProvider({ children }) {
-    const [theme, setTheme] = useState(() => {
-        // 1. Check saved theme in localStorage
-        const savedTheme = localStorage.getItem("theme");
-        if (savedTheme) return savedTheme;
+    const [theme, setTheme] = useState(getInitialTheme);
 
-        // 2. Default to system preference
-        return window.matchMedia("(prefers-color-scheme: dark)").matches
-            ? "dark"
-            : "light";
-    });
-
+    // Apply the data-theme attribute whenever it changes. This does NOT persist
+    // — only an explicit toggle writes to localStorage, so the page can keep
+    // following the OS preference until the user chooses.
     useEffect(() => {
-        const root = document.documentElement;
-
-        // Remove previous theme classes and apply the active theme
-        root.classList.remove("light", "dark");
-        root.classList.add(theme);
-
-        // Persist setting
-        localStorage.setItem("theme", theme);
+        document.documentElement.setAttribute("data-theme", theme);
     }, [theme]);
 
+    // Follow the OS preference live, but only while the user hasn't chosen.
+    useEffect(() => {
+        const mq = window.matchMedia("(prefers-color-scheme: light)");
+        const onChange = (e) => {
+            try {
+                if (!localStorage.getItem(STORAGE_KEY)) {
+                    setTheme(e.matches ? "light" : "dark");
+                }
+            } catch (err) { /* ignore */ }
+        };
+        if (mq.addEventListener) mq.addEventListener("change", onChange);
+        else if (mq.addListener) mq.addListener(onChange);
+        return () => {
+            if (mq.removeEventListener) mq.removeEventListener("change", onChange);
+            else if (mq.removeListener) mq.removeListener(onChange);
+        };
+    }, []);
+
     const toggleTheme = () => {
-        setTheme((prev) => (prev === "light" ? "dark" : "light"));
+        setTheme((prev) => {
+            const next = prev === "light" ? "dark" : "light";
+            try { localStorage.setItem(STORAGE_KEY, next); } catch (e) { /* ignore */ }
+            return next;
+        });
     };
 
     return (
@@ -36,11 +63,10 @@ export function ThemeProvider({ children }) {
     );
 }
 
-// Custom hook for consuming theme state easily
 export function useTheme() {
-    const context = useContext(ThemeContext);
-    if (!context) {
+    const ctx = useContext(ThemeContext);
+    if (!ctx) {
         throw new Error("useTheme must be used within a ThemeProvider");
     }
-    return context;
+    return ctx;
 }
