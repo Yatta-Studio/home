@@ -362,6 +362,14 @@ h1.hero-title {
 h1.hero-title .grad {
     color: var(--orange);
 }
+.hero-role {
+    display: inline-block;
+    animation: hero-role-in .24s ease both;
+}
+@keyframes hero-role-in {
+    from { opacity: .35; transform: translateY(.12em); }
+    to { opacity: 1; transform: translateY(0); }
+}
 .hero-sub {
     font-family: var(--mono);
     font-size: clamp(1rem, 1.4vw, 1.1rem);
