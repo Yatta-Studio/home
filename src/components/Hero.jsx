@@ -1,11 +1,53 @@
-// Hero — availability pill, headline with an orange accent span, sub, CTAs,
-// and a four-up stat strip over a divider. Background is a masked grid + glow.
+// Hero — availability pill, rotating audience, sub, CTAs, and a four-up stat
+// strip over a divider. Background is a masked grid + glow.
+import { useEffect, useState } from "react";
+
+const AUDIENCES = ["marketers", "sales", "product managers", "account managers"];
+
 const STATS = [
     { num: "40+", label: "Products shipped" },
     { num: "6 wk", label: "Avg. time to first prototype" },
     { num: "100%", label: "Senior engineers" },
     { num: "3", label: "Visionary archetypes we serve" },
 ];
+
+function RotatingAudience() {
+    const [index, setIndex] = useState(0);
+
+    useEffect(() => {
+        const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+        let intervalId;
+
+        const stopRotation = () => {
+            if (intervalId !== undefined) {
+                window.clearInterval(intervalId);
+                intervalId = undefined;
+            }
+        };
+        const syncRotation = () => {
+            if (motionPreference.matches) {
+                stopRotation();
+            } else if (intervalId === undefined) {
+                intervalId = window.setInterval(() => {
+                    setIndex((current) => (current + 1) % AUDIENCES.length);
+                }, 3000);
+            }
+        };
+
+        syncRotation();
+        motionPreference.addEventListener("change", syncRotation);
+        return () => {
+            motionPreference.removeEventListener("change", syncRotation);
+            stopRotation();
+        };
+    }, []);
+
+    return (
+        <span className="grad hero-role" key={AUDIENCES[index]}>
+            {AUDIENCES[index]}
+        </span>
+    );
+}
 
 export default function Hero() {
     return (
@@ -23,8 +65,7 @@ export default function Hero() {
                     <span>Japanese for “You did it”</span>
                 </p>
                 <h1 className="hero-title">
-                    Agentic solutions for{" "}
-                    <span className="grad">go-to-market professionals</span>.
+                    Agentic solutions for <RotatingAudience />.
                 </h1>
                 <p className="hero-sub">
                     Yatta Studio is a small, senior team that turns ambitious ideas
