@@ -11,5 +11,6 @@ build/
 
 node_modules/
 .vscode/
+.worktrees/
 /tmp
 ai-codebase-snapshot.txt

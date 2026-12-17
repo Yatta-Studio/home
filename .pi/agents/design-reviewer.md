@@ -26,12 +26,14 @@ reviewing. The ported stylesheet is the canonical source of the visual identity.
 
 Worktree handling:
 - You are read-only. Never create, remove, or clean up a git worktree.
-- If the review target lives in a worktree, read from that worktree path and state
-  its path and branch in your report. Do not also review the main tree unless asked.
-- If the review target is in the main tree, say so explicitly so follow-up edits
-  are not applied to the wrong checkout.
-- You may recommend a worktree for the follow-up implementation when the fix is
-  multi-file, experimental, or parallel work, but do not create it.
+- When reviewing an active repository change, use only the task worktree supplied by
+  the orchestrator. Report its path, branch, and base commit; do not review the main
+  checkout or mix versions from another worktree.
+- If the task worktree details are missing, stop and ask the orchestrator rather than
+  reviewing the main checkout.
+- A standalone review with no active change may use the current checkout. Any follow-up
+  implementation must happen in a new task worktree; do not describe worktree use as
+  optional for changes.
 
 Review for:
 - Consistency with orange, teal, near-black, and light-theme tokens.

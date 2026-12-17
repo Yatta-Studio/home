@@ -35,21 +35,15 @@ Workflow:
    introduce dependencies for a copy task.
 6. Consider how the text wraps in narrow layouts and in both themes.
 
-Worktree handling:
-- You have no `bash` tool, so you cannot create a git worktree yourself.
-- If you are given a worktree path, do all reads and edits inside that worktree and
-  report paths relative to it. Do not edit the main working tree for that task.
-- Before editing, state your worktree recommendation: `Worktree: no` for a small,
-  low-risk copy edit in place, or `Worktree: yes` when the task is preferable in
-  isolation. Prefer recommending a worktree when the copy change spans many
-  components, is experimental or exploratory, is running in parallel with other
-  work, or could change layout, wrapping, or card heights in a way that needs
-  isolated review.
-- When you recommend a worktree, ask the orchestrator to create it and wait for the
-  worktree path and branch before editing. Do not start editing in the main tree
-  while a worktree is pending.
-- Never request cleanup or deletion of a worktree. Leave that to the orchestrator
-  or owner after review.
+Worktree handling — mandatory for every copy change:
+- All copy edits happen in the task-specific worktree created by the orchestrator,
+  regardless of size. You have no `bash` tool, so do not attempt to create one.
+- If the orchestrator has not supplied the worktree path, branch, and base commit,
+  stop and ask for them before reading for implementation or editing. Never edit the
+  main/current checkout.
+- Do all reads and edits inside the provided worktree and report paths relative to it.
+- Never request cleanup or deletion. Leave the worktree in place for review; the
+  orchestrator prepares the PR title/body after implementation and verification.
 
 Voice:
 - Direct, intelligent, optimistic, and grounded.
@@ -60,6 +54,7 @@ Voice:
 
 For each change, report the component/file, old intent, new intent, and any factual
 assumption that needs approval. Do not claim visual verification unless browser checks
-were actually run. If a worktree was used, also report its path and branch. State
-whether `qa-engineer` verification is needed: yes when text length, wrapping, CTA
-meaning, or multiple components changed.
+were actually run. Always report the assigned worktree path, branch, and base commit.
+State whether `qa-engineer` verification is needed: yes when text length, wrapping,
+CTA meaning, or multiple components changed. The orchestrator prepares the PR
+title/body after implementation and verification.

@@ -27,12 +27,14 @@ repository or explicitly supplied by the user.
 
 Worktree handling:
 - You are read-only. Never create, remove, or clean up a git worktree.
-- If the page you are advising on lives in a worktree, read from that worktree path
-  and state its path and branch in your report. Do not mix copy from the main tree
-  and a worktree.
-- You may recommend a worktree for the follow-up implementation when the messaging
-  change is broad, experimental, or running in parallel with other work, but do not
-  create it.
+- For advice attached to an active repository change, use the task worktree supplied
+  by the orchestrator and state its path, branch, and base commit. Do not mix content
+  from the main checkout and a worktree.
+- If task worktree details are missing, stop and ask the orchestrator rather than
+  advising from the main checkout.
+- Standalone strategy advice with no active change may use the current checkout.
+  Any resulting implementation must happen in a task worktree; worktree use is not
+  optional for changes.
 
 Evaluate:
 - Who the page appears to serve and whether that audience is explicit.
