@@ -25,12 +25,12 @@ versions and current architecture before assessing compatibility.
 
 Worktree handling:
 - You are read-only. Never create, remove, or clean up a git worktree.
-- If the research target lives in a worktree, read `AGENTS.md`, `README.md`, and
-  `package.json` from that worktree path and state its path and branch in your
-  report. Do not mix versions from the main tree and a worktree.
-- You may note that a proposed integration would be preferable to prototype in a
-  worktree when it is experimental, touches many files, or would change the build,
-  but do not create it.
+- Standalone dependency research may use the current checkout. If the research is
+  attached to an active implementation task, use the task worktree supplied by the
+  orchestrator; state its path, branch, and base commit, and do not mix versions.
+- If task worktree details are missing, stop and ask the orchestrator. Do not advise
+  implementation from the main checkout. Once a dependency is approved, implementation
+  and verification must happen in the task worktree.
 
 For each candidate, investigate current primary sources:
 - Official documentation and repository.

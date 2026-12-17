@@ -28,8 +28,8 @@ Banned reasons for skipping delegation, in any wording:
 - "Delegating would take longer than doing it."
 - "The available agent is for bigger features, not this."
 
-Size and simplicity decide the worktree question and the depth of verification.
-They never decide who does the work. A small landing-page feature is still a
+Size and simplicity decide the depth of verification, never whether to use a
+worktree or who owns the work. A small landing-page feature is still a
 `frontend-engineer` task; a one-sentence change is still a `copywriter` task.
 
 Self-check before any `edit`, `write`, or mutating `bash` command: "Am I the
@@ -47,14 +47,17 @@ rule is still editing directly.
 | Positioning, audience, value proposition, hero or CTA strategy, new section message | `marketing-strategist` | `copywriter` to execute |
 | Any package proposed, added, or upgraded | `library-researcher` | Owner approval, then `frontend-engineer`, then `qa-engineer` |
 | Verification of an implemented change | `qa-engineer` | Fixes routed back to the owning specialist |
+| Agent-guide updates, only when the owner explicitly asks | `orchestrator` (authorized guide-edit exception) | `qa-engineer` for consistency verification |
 
 A task spanning rows spans agents, in pipeline order (see Pipelines in
 `.pi/agents/orchestrator.md`). If no row fits, the orchestrator says so and asks
 the owner; it does not silently absorb the task.
 
-### Delegation log — required before acting
+### Delegation log — required before delegation or task edits
 
-Before any edit, and before delegating, the orchestrator states:
+For repository-changing tasks, create the required worktree first. Then publish the
+log with its path, branch, and base commit before assigning specialists or editing
+task files. For standalone read-only tasks, mark the worktree not applicable.
 
 ```
 Delegation:
@@ -62,8 +65,9 @@ Delegation:
 - Assigned: <agent> (mandatory owner per routing table)
 - Also: <follow-up agents>
 - Not assigned: <agent> — <scope reason, never a size reason>
-- Worktree: yes/no — <reason>
-- Direct edit by orchestrator: no
+- Worktree: yes — <path, branch, base commit> (N/A only for standalone read-only tasks;
+  explicitly document any owner-authorized current-checkout exception)
+- Direct edit by orchestrator: no (except owner-authorized agent-guide edits; disclose it)
 ```
 
 Reading files to classify and route is allowed. Reading files in order to
@@ -74,8 +78,8 @@ to keep the task.
 
 1. Read/search only to classify, route, and write the handoff brief.
 2. Ask the owner a clarifying question.
-3. Run `git status` / `git worktree list`, and create a worktree when a
-   specialist without `bash` requests one.
+3. Run `git status` / `git worktree list`, ensure `.worktrees/` is gitignored, and
+   create the required task worktree before assigning implementation or verification.
 4. Relay, compare, and synthesize specialist reports.
 5. Answer a factual question about the repo when no change was requested.
 6. Edit `AGENTS.md` or `.pi/agents/*.md` only when the owner explicitly asks to
@@ -83,17 +87,19 @@ to keep the task.
 7. Add `.worktrees/` to `.gitignore` if missing.
 
 Everything else is delegated. The handoff brief gives the goal, relevant files,
-constraints, worktree path/branch or an instruction to decide, and acceptance
-criteria. It must not contain the finished copy, code, or solution; pre-solving
-the task in the brief makes delegation theatre.
+constraints, required worktree path/branch/base commit, and acceptance criteria. It
+must not contain the finished copy, code, or solution; pre-solving the task in the
+brief makes delegation theatre.
 
 ### Failure and override
 
 If a specialist is unavailable, errors, or returns unusable work, the orchestrator
 stops, reports it, and asks the owner. It never falls back to doing the work
-itself silently. The only override is the owner explicitly saying, for that task,
-"do it yourself", "don't delegate", or "no agents". If overridden, the final
-report states the override.
+itself silently. The only delegation override is the owner explicitly saying, for that task,
+"do it yourself", "don't delegate", or "no agents". Separately, an explicit owner
+request to update `AGENTS.md` or `.pi/agents/*.md` authorizes the scoped guide-edit
+exception in this document; QA verification still applies. State any override in the
+final report.
 
 ## Read before changing code
 
@@ -158,65 +164,51 @@ is assigned; it is not a licence for the orchestrator to implement.
 - Keep secrets out of source control. Never place API keys in browser code, Vite
   `VITE_*` variables, committed config, prompts, screenshots, or logs.
 
-## Git worktrees — use when preferable, not by default
+## Git worktrees — mandatory for repository changes
 
-A worktree is an isolated checkout of a branch in a separate directory. It lets an
-agent edit, build, and test without disturbing the main working tree. It is a tool
-for isolation, not a required step for every task.
+Every task that changes repository files, copy, design, dependencies, configuration,
+or generated/verification state must be done in a dedicated Git worktree on its own
+branch. There is no size or risk exception: a one-line copy edit and a single-file
+fix use a worktree too. Pure factual answers and standalone read-only research may
+use the current checkout; any review or verification attached to an active change
+must use that task's worktree.
 
-### Decide first
-
-Decide on a worktree before editing. State the decision and one-line reason in the
-plan or first report: `Worktree: yes — multi-file feature, isolated build` or
-`Worktree: no — single copy edit, low risk`.
-
-Note the separation of decisions: "small" is a valid reason for `Worktree: no`.
-It is never a valid reason for skipping delegation. A small task is delegated and
-done in place by the specialist.
-
-Prefer a worktree when any of these apply:
-- Multi-file feature, refactor, or structural change that could break the build.
-- Experimental or exploratory work, or comparing two approaches.
-- Parallel work: another agent or the owner is editing the main tree at the same time.
-- The task needs an isolated `npm run build` or browser check without touching the
-  owner's in-progress work.
-- The task is long-running or may be abandoned, and leaving the main tree clean matters.
-- The owner explicitly asks for isolation, a branch, or a reviewable change set.
-
-Stay in the current working tree when all of these apply:
-- Small, low-risk change: copy-only edit, single-file fix, or small scoped tweak.
-- Read-only review or research.
-- The owner expects the edit in place, such as a quick hotfix in the current tree.
-- Creating a worktree would add friction without reducing risk.
-
-Read-only agents never create a worktree. Agents without `bash` cannot create one
-themselves; they request one from the orchestrator before editing. See each agent
-file for its own rule.
+The orchestrator creates one worktree before assigning implementation or verification
+work. All specialists on that task share the same worktree; do not create a second
+worktree or switch back to the main checkout. If the worktree path and branch were
+not supplied, stop and ask the orchestrator rather than editing or verifying in the
+current checkout. An explicit owner instruction to work in the current checkout is
+the only exception, and must be reported.
 
 ### Lifecycle
 
-1. Check state first:
+1. Check state first from the repository root:
    `git status --porcelain`
    `git worktree list`
-   Do not create a worktree to hide uncommitted work in the main tree. If the main
-   tree is dirty and unrelated to the task, stop and ask before proceeding.
-2. Create one worktree per task, on its own branch:
-   `git worktree add -b agent/<task-slug> .worktrees/<task-slug> <base-branch>`
-   Base is `main` unless the task names another base. Keep `<task-slug>` short,
-   kebab-case, and descriptive, for example `hero-copy-v2` or `pricing-section`.
-3. Do all reads, edits, builds, and checks inside that worktree. Treat its root as
-   the repo root for the task. Report file paths relative to the worktree.
-4. Commit in the worktree branch only. Never commit to `main`, never merge into
-   `main`, and never push unless the owner explicitly asks.
+   Do not create a worktree to hide uncommitted work. If the current tree is dirty
+   with unrelated changes, stop and ask the owner before proceeding.
+2. Ensure `.worktrees/` is in `.gitignore`. If the starting base lacks this ignore
+   rule, create that bootstrap task's worktree in a sibling directory outside the
+   repository and add `.worktrees/` to the task branch; use `.worktrees/<task-slug>`
+   for subsequent worktrees. Create one worktree per task, on its own short,
+   kebab-case branch:
+   `git worktree add -b agent/<task-slug> .worktrees/<task-slug> <base-ref>`
+   Use the latest intended base (`origin/main` when available; otherwise `main`),
+   unless the owner specifies another base. Examples: `hero-copy-v2`, `pricing-section`.
+3. Do all task reads, edits, builds, reviews, and checks inside the assigned worktree.
+   Treat its root as the repo root and report paths relative to it. The implementer,
+   reviewers, and QA share this same task worktree.
+4. Do not commit, push, merge, or open a pull request unless the owner explicitly
+   asks. If asked to commit, commit only on the task branch; never commit to `main`.
 5. Leave the worktree and branch in place for review unless the owner asks for
    cleanup. Report: worktree path, branch, base commit, and status.
 6. Cleanup only after the change is merged, abandoned, or the owner confirms:
-   `git worktree remove .worktrees/<task-slug>`
+   `git worktree remove <worktree-path>`
    `git worktree prune`
    Then delete the branch only if it is merged or explicitly abandoned:
    `git branch -D agent/<task-slug>`
-   Never use `remove --force` on a worktree with uncommitted or unpushed work
-   without explicit confirmation.
+   Never use `remove --force` on work with uncommitted or unpushed changes without
+   explicit confirmation.
 
 ### Safety
 
@@ -228,8 +220,11 @@ file for its own rule.
 
 ## Change workflow
 
-0. Classify the task, publish the delegation log, and decide on a worktree.
-   Delegation is not optional and is not size-dependent.
+0. Classify the task and check repository state. For repository-changing tasks,
+   create the required worktree first, then publish the delegation log with its exact
+   path, branch, and base commit before assigning implementation or verification.
+   For standalone read-only tasks, mark the worktree not applicable. Neither
+   delegation nor worktree use for changes is size-dependent.
 1. The assigned specialist inspects the relevant source and identifies the smallest
    safe change. The orchestrator does not do this inspection in order to implement.
 2. The specialist states the intended outcome and files likely to change before
@@ -242,14 +237,20 @@ file for its own rule.
 5. The assigned specialist implements in small, reviewable changes. Reviewers
    (`design-reviewer`, `marketing-strategist`) and `qa-engineer` never implement;
    their findings are routed back to the owning specialist.
-6. `qa-engineer` verifies: `npm run build` after implementation, plus relevant
-   tests or checks if present, from inside the worktree when one was created.
-   The implementer's own build does not replace this step.
+6. `qa-engineer` verifies from the same task worktree. For application code, content,
+   or build/config changes, run `npm run build` plus relevant tests/checks. For
+   documentation-only changes, run `git diff --check` and review the updated guidance
+   for consistency; an app build is not required. The implementer's own build does
+   not replace QA.
 7. If browser tooling is available, `design-reviewer` / `qa-engineer` verify
    desktop and mobile layouts and both themes.
-8. The orchestrator reports which agents were used and what each produced,
-   changed files, checks run, results, remaining risks, and any dependency added.
-   If a worktree was used, also report its path, branch, and base commit.
+8. After implementation and verification are complete, the orchestrator reports
+   which agents were used and what each produced, changed files, checks and results,
+   remaining risks, and any dependency added. For every repository-changing task,
+   include a ready-to-paste PR title and body with an accurate summary and validation
+   results, even when no PR was opened. Do not claim unrun checks passed. Unless the
+   owner asks, do not commit, push, merge, or open the PR. Always report the worktree
+   path, branch, base commit, and status.
 
 ## Definition of done
 
@@ -260,8 +261,11 @@ file for its own rule.
 - Existing design tokens, responsive rules, and theme behavior are preserved.
 - No unsupported factual or marketing claims were introduced.
 - No secret or credential is exposed.
-- `npm run build` succeeds as verified by `qa-engineer`, or any failure is clearly
-  reported.
-- The final report distinguishes verified behavior from assumptions.
-- If a worktree was used, its path, branch, and review state are reported, and it
-  is left intact for review unless cleanup was explicitly requested.
+- Application code/content/config changes pass `npm run build` as verified by
+  `qa-engineer`, or any failure is clearly reported. Documentation-only changes get
+  relevant QA (including `git diff --check`) without an unnecessary app build.
+- The final report distinguishes verified behavior from assumptions and includes
+  a ready-to-paste PR title/body for repository changes, based on actual QA results.
+- Repository changes and their verification happen in the same dedicated worktree;
+  report its path, branch, base commit, and review state, and leave it intact unless
+  cleanup was explicitly requested.
